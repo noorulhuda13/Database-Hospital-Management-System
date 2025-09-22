@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-4">
+    <h2 class="mb-4 text-center">{% if patient %}Edit Patient{% else %}Add New Patient{% endif %}</h2>
+    <div class="card p-4 shadow-sm mx-auto" style="max-width: 500px;">
+        <form method="post" {% if patient %}action="{{ url_for('edit_patient', id=patient.id) }}"{% else %}action="{{ url_for('add_patient') }}"{% endif %}>
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" name="name" id="name" class="form-control" value="{{ patient.name if patient else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="age" class="form-label">Age</label>
+                <input type="number" name="age" id="age" class="form-control" value="{{ patient.age if patient else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="disease" class="form-label">Disease</label>
+                <input type="text" name="disease" id="disease" class="form-control" value="{{ patient.disease if patient else '' }}" required>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn {% if patient %}btn-primary{% else %}btn-success{% endif %} d-flex align-items-center justify-content-center">
+                    <i class="bi {% if patient %}bi-check-circle{% else %}bi-plus-circle{% endif %} me-2"></i>
+                    {% if patient %}Update Patient{% else %}Add Patient{% endif %}
+                </button>
+                <a href="{{ url_for('patients') }}" class="btn btn-secondary d-flex align-items-center justify-content-center">
+                    <i class="bi bi-x-circle me-2"></i> Cancel
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-info d-flex align-items-center justify-content-center mt-2"> {# Changed to btn-info and added mt-2 for distinction #}
+                    <i class="bi bi-house-door-fill me-2"></i> Back to Home
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

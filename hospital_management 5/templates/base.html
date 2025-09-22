@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CureNet Hospital{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* Custom styles for the main site header (now containing logo and title) */
+        .site-header {
+            background-color: #34495e; /* Estimated Dark Grey-Blue from provided image */
+            color: white; /* Text color remains white for contrast */
+            text-align: center;
+            padding: 3rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 240px;
+            max-height: 288px;
+            overflow: hidden;
+        }
+
+        .site-header .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        /* Style for the Bootstrap Icon used as the main logo */
+        .site-logo-icon {
+            font-size: 9rem;
+            color: #ecf0f1; /* Light color for contrast with dark header */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            line-height: 1;
+        }
+
+        .site-header h1 {
+            margin: 0;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #f8f9fa; /* Light color for contrast with dark header */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* General content area styling */
+        .main-content-area {
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+
+        /* General card and button styling */
+        body {
+            background-color: #f8f9fa; /* Light background for the page */
+        }
+        .card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border-radius: 12px;
+            border: none;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .card-title {
+            font-weight: 600;
+            color: #343a40;
+        }
+        .card-text {
+            font-size: 0.9rem;
+        }
+        .card-icon {
+            font-size: 3.5rem;
+            color: #6c757d; /* Medium-dark grey for icons for contrast against white body */
+        }
+        .btn-primary {
+            background-color: #adb5bd; /* Lighter grey for primary buttons */
+            border-color: #adb5bd;
+            font-weight: 500;
+        }
+        .btn-primary:hover {
+            background-color: #6c757d; /* Darker grey on hover */
+            border-color: #6c757d;
+        }
+        .btn-success {
+            background-color: #20c997; /* Teal for success buttons */
+            border-color: #20c997;
+            font-weight: 500;
+        }
+        .btn-success:hover {
+            background-color: #17a27b; /* Darker teal on hover */
+            border-color: #158b6b;
+        }
+        .table thead th {
+            background-color: #e9ecef; /* Light grey for table header */
+            color: #495057;
+            font-weight: 600;
+        }
+        .table tbody tr:hover {
+            background-color: #f2f2f2;
+        }
+        .btn-group-sm > .btn {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.875rem;
+            border-radius: 0.3rem;
+        }
+        .btn-outline-warning, .btn-outline-danger {
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <i class="bi bi-hospital-fill site-logo-icon"></i>
+            <h1>CureNet Hospital</h1>
+        </div>
+    </header>
+
+    <div class="container main-content-area">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

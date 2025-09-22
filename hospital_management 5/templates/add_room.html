@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-4">
+    <h2 class="mb-4 text-center">{% if room %}Edit Room{% else %}Add New Room{% endif %}</h2>
+    <div class="card p-4 shadow-sm mx-auto" style="max-width: 500px;">
+        <form method="post" {% if room %}action="{{ url_for('edit_room', id=room.id) }}"{% else %}action="{{ url_for('add_room') }}"{% endif %}>
+            <div class="mb-3">
+                <label for="room_number" class="form-label">Room Number</label>
+                <input type="text" name="room_number" id="room_number" class="form-control" value="{{ room.room_number if room else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="ward" class="form-label">Ward</label>
+                <input type="text" name="ward" id="ward" class="form-control" value="{{ room.ward if room else '' }}" required>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn {% if room %}btn-primary{% else %}btn-success{% endif %} d-flex align-items-center justify-content-center">
+                    <i class="bi {% if room %}bi-check-circle{% else %}bi-plus-circle{% endif %} me-2"></i>
+                    {% if room %}Update Room{% else %}Add Room{% endif %}
+                </button>
+                <a href="{{ url_for('show_rooms') }}" class="btn btn-secondary d-flex align-items-center justify-content-center">
+                    <i class="bi bi-x-circle me-2"></i> Cancel
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-info d-flex align-items-center justify-content-center mt-2">
+                    <i class="bi bi-house-door-fill me-2"></i> Back to Home
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
